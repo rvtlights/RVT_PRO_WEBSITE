@@ -1,0 +1,172 @@
+{
+  "hero": {
+    "eyebrow": "RVT Lights LLC · Now Booking the 2026 Season",
+    "headline": "We hang the lights.",
+    "headlineAccent": "You skip the ladder.",
+    "subheadline": "RVT Lights Pro designs, installs, maintains, and takes down premium holiday lighting for homes in the Central Maryland area — fully insured, professional service to get your house decked out and ready for holiday fun!",
+    "ctaPrimary": "Get a Free Quote",
+    "ctaSecondary": "See what we offer",
+    "note": "Free photo-based quote — no ladder, no obligation.",
+    "card": {
+      "eyebrow": "What's included",
+      "title": "Every install comes standard with:",
+      "items": [
+        {
+          "id": "inc-1",
+          "text": "Custom lighting design for your home's layout"
+        },
+        {
+          "id": "inc-2",
+          "text": "Commercial-grade LED lights & clips"
+        },
+        {
+          "id": "inc-3",
+          "text": "Free repairs anytime during the season"
+        },
+        {
+          "id": "inc-4",
+          "text": "Full takedown & storage after New Year's"
+        }
+      ]
+    }
+  },
+  "trust": {
+    "items": [
+      {
+        "id": "t-1",
+        "icon": "shield",
+        "label": "Fully insured"
+      },
+      {
+        "id": "t-2",
+        "icon": "zap",
+        "label": "Commercial-grade LED"
+      },
+      {
+        "id": "t-3",
+        "icon": "check-circle",
+        "label": "Free in-season repairs"
+      },
+      {
+        "id": "t-4",
+        "icon": "home",
+        "label": "Family owned & local"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "What we install",
+    "headline": "Lighting for every part of your home",
+    "subheadline": "From clean rooflines to fully custom displays, we design each install around your house — not a one-size template.",
+    "items": [
+      {
+        "id": "svc-1",
+        "icon": "home",
+        "title": "Roofline & Eave Lighting",
+        "description": "Crisp, evenly spaced lighting along rooflines, gutters, and eaves for a clean, professional edge."
+      },
+      {
+        "id": "svc-2",
+        "icon": "tree-pine",
+        "title": "Trees, Shrubs & Wreaths",
+        "description": "Wrapped trunks, lit shrubs, and custom wreaths and garland for your entryway or porch."
+      },
+      {
+        "id": "svc-3",
+        "icon": "sparkles",
+        "title": "Custom Displays",
+        "description": "Walkway lighting, ground displays, and fully synchronized designs built around your vision."
+      },
+      {
+        "id": "svc-4",
+        "icon": "archive",
+        "title": "Takedown & Storage",
+        "description": "We remove everything after New Year's and store the equipment safely in our own inventory until next season."
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "How it works",
+    "headline": "From photo to porch-light-ready",
+    "subheadline": "One quote request gets your whole season handled, start to finish.",
+    "steps": [
+      {
+        "id": "step-1",
+        "num": "01",
+        "title": "Request a free quote",
+        "description": "Tell us about your home and upload a photo — that's all we need to get you scheduled."
+      },
+      {
+        "id": "step-2",
+        "num": "02",
+        "title": "Free site visit",
+        "description": "We walk the property to confirm power outlet locations, roofline and structure height, and any ground conditions that need extra attention — then give you your price on the spot."
+      },
+      {
+        "id": "step-3",
+        "num": "03",
+        "title": "We install",
+        "description": "Our crew hangs everything safely and on schedule — no ladders or cold hands required on your end."
+      },
+      {
+        "id": "step-4",
+        "num": "04",
+        "title": "Enjoy the season",
+        "description": "Bulb goes out or a clip comes loose? We fix it for free anytime during your install period."
+      },
+      {
+        "id": "step-5",
+        "num": "05",
+        "title": "We take it down",
+        "description": "After New Year's, we remove everything and return it to our inventory until you're ready to book again next year."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "New Chapter",
+    "headline": "Same craftsmanship we've been perfecting for years.",
+    "body": [
+      {
+        "id": "ab-1",
+        "text": "RVT Lights started as a personal holiday display — the kind of setup neighbors slow down to look at. Now we're bringing that same care to homes across the area as an insured and trusted professional installation company."
+      },
+      {
+        "id": "ab-2",
+        "text": "Central Maryland isn't just where we work — it's where we live. Located in Sykesville, MD for over 25 years, we've raised our kids here, built friendships here, and watched this community grow. That's why every install gets our full attention: because it's not just a job, it's our neighborhood. We're not a \"big-box\" franchise, we're your neighbor and like you, we call this area our home!"
+      }
+    ],
+    "card": {
+      "eyebrow": "Where it started",
+      "title": "Still lighting up our own house every year",
+      "bodyPre": "Our original hobby display lives on at ",
+      "bodyPost": ". This site, RVT Lights Pro, is where we book and manage professional installations for other homes.",
+      "linkLabel": "rvtlights.com",
+      "linkHref": "https://rvtlights.com"
+    }
+  },
+  "quote": {
+    "eyebrow": "Free quote",
+    "headline": "Tell us about your home",
+    "body": "Upload a photo of your house and a few details about what you have in mind. We'll follow up to schedule a quick, free site visit — that's where we check power outlet locations, roof and structure height, and look for any site conditions that may call for extra care.",
+    "bullets": [
+      {
+        "id": "q-1",
+        "text": "Usually replies within 1–2 business days"
+      },
+      {
+        "id": "q-2",
+        "text": "Photos help us prep for an efficient site visit"
+      },
+      {
+        "id": "q-3",
+        "text": "No pressure, no obligation to book"
+      },
+      {
+        "id": "q-5",
+        "text": "Book a pre-November install date and save 10% — mention it in your request"
+      }
+    ],
+    "submitLabel": "Send my free quote request",
+    "fineprint": "This form emails your request directly to our team. We'll follow up to schedule a free site visit, where we'll confirm the details and give you your price. We never share your information."
+  }
+}

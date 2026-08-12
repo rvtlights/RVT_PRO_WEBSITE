@@ -1,0 +1,135 @@
+{
+  "hero": {
+    "eyebrow": "FAQ",
+    "headline": "Questions we hear a lot",
+    "subheadline": "If something isn't answered here, just reach out — we're happy to talk through it."
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "title": "Getting started",
+      "questions": [
+        {
+          "id": "q-1",
+          "question": "How do I get a quote?",
+          "answer": "Fill out the free quote form on our homepage. Upload a photo of your house and tell us a bit about what you have in mind. We'll follow up within 1–2 business days to schedule a free site visit."
+        },
+        {
+          "id": "q-2",
+          "question": "Is the site visit really free?",
+          "answer": "Yes, completely free and no-obligation. We walk the property, take measurements, and give you a price. You decide from there whether to book."
+        },
+        {
+          "id": "q-3",
+          "question": "When should I book?",
+          "answer": "We recommend booking by mid-October to secure your preferred install date. November slots fill up fast. If you're reading this in September or early October, now is a great time to request a quote."
+        },
+        {
+          "id": "q-4",
+          "question": "What areas do you serve?",
+          "answer": "We currently serve the Central Maryland area. If you're unsure whether we cover your neighborhood, just ask when you submit your quote request."
+        }
+      ]
+    },
+    {
+      "id": "sec-5",
+      "title": "Pricing & booking",
+      "questions": [
+        {
+          "id": "q-16",
+          "question": "How much does it cost?",
+          "answer": "Every home is different, so every quote is too — but most of our residential displays land between $1,000 and $2,000. That covers commercial-grade lights, a design made just for your home, our \"Holidays Stay Lit\" guarantee, and a dedicated team that's with you from the first sketch to the after-season takedown. We'll walk your property together at your free site visit and give you a competitive, fair number on the spot — no surprises, no upsells, just an honest price for honest work."
+        },
+        {
+          "id": "q-17",
+          "question": "Is there a deposit?",
+          "answer": "Yes, we collect a small deposit to hold your install date after the site visit. The remaining balance is due on the day of installation."
+        },
+        {
+          "id": "q-18",
+          "question": "Do you offer any discounts?",
+          "answer": "We occasionally run early-season promotions — check the banner at the top of our homepage for current offers. Referrals from existing clients may also qualify for a discount; ask us about it."
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "The install",
+      "questions": [
+        {
+          "id": "q-5",
+          "question": "What kind of lights do you use?",
+          "answer": "We use commercial-grade LED lights — the same quality used on professional retail and municipal displays. They're brighter, more energy-efficient, and far more durable than the box-store strands most homeowners use."
+        },
+        {
+          "id": "q-6",
+          "question": "Do I need to supply anything?",
+          "answer": "Just an accessible outdoor power outlet. We bring everything else — lights, clips, extension cords, and all the hardware. If your outlet situation is unusual, we'll flag it during the site visit."
+        },
+        {
+          "id": "q-7",
+          "question": "How long does the install take?",
+          "answer": "Most residential installs take 2–4 hours depending on the size of the home and the scope of the display. We'll give you a more specific estimate after the site visit."
+        },
+        {
+          "id": "q-8",
+          "question": "Will you damage my gutters or roof?",
+          "answer": "No. We use purpose-built clips that attach without nails, staples, or adhesive. The same clips used by professional installers nationwide — they hold securely and leave no marks."
+        },
+        {
+          "id": "q-9",
+          "question": "Can I choose the colors or style?",
+          "answer": "Yes. We'll talk through your preferences during the site visit — warm white, cool white, multicolor, or a specific palette. We design the layout around your home's architecture, not a generic template."
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title": "During the season",
+      "questions": [
+        {
+          "id": "q-10",
+          "question": "What if a bulb burns out or a clip comes loose?",
+          "answer": "We fix it for free. In-season repairs are included in every install. Just let us know and we'll schedule a time to come out."
+        },
+        {
+          "id": "q-11",
+          "question": "What if there's a storm?",
+          "answer": "Our clips and installation method are designed to handle typical winter weather. If a storm causes damage, that falls under our free in-season repair coverage."
+        },
+        {
+          "id": "q-12",
+          "question": "Do I control when the lights turn on?",
+          "answer": "Yes. We supply fused digital timer devices on every installation to ensure safety, controllability, and ease of use for you. Just set your preferred on/off times and you're all set — no extra equipment needed."
+        }
+      ]
+    },
+    {
+      "id": "sec-4",
+      "title": "Takedown & storage",
+      "questions": [
+        {
+          "id": "q-13",
+          "question": "When do you take the lights down?",
+          "answer": "We schedule takedowns in January, typically the first two weeks after New Year's. We'll coordinate a specific date with you in advance."
+        },
+        {
+          "id": "q-14",
+          "question": "What happens to the lights after takedown?",
+          "answer": "We store all the equipment in our own inventory. You don't need to find space for a box of lights in your attic. When you book again next season, we bring everything back."
+        },
+        {
+          "id": "q-15",
+          "question": "What if I want to keep the lights?",
+          "answer": "The lights and hardware are our equipment — they stay with us so we can maintain and reuse them. This is part of how we keep the service affordable and the quality consistent year over year."
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "headline": "Still have a question?",
+    "body": "We're happy to answer anything before you commit to a site visit.",
+    "buttonLabel": "Get a free quote",
+    "buttonHref": "/#quote"
+  }
+}
