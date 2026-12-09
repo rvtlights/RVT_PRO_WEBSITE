@@ -3,6 +3,9 @@ import { motion } from 'motion/react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import contact from '@/content/pages/contact.json';
 import { SITE_ORIGIN, FORM_ENDPOINT, withBase } from '@/lib/site';
+import {
+  Field, NameFields, ContactPreferenceFields, inputClass,
+} from '@/components/FormFields';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
@@ -19,9 +22,6 @@ const iconMap: Record<string, React.ReactNode> = {
   mail: <Mail size={20} />,
   'map-pin': <MapPin size={20} />,
 };
-
-const inputClass =
-  'w-full rounded-xl border border-border bg-background text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors';
 
 export default function ContactPage() {
   const url = `${SITE_ORIGIN}/contact`;
@@ -140,38 +140,22 @@ export default function ContactPage() {
                     autoComplete="off"
                   />
 
-                  <div>
-                    <label htmlFor="ct-name" className="block text-sm font-semibold text-foreground mb-1.5">
-                      Full name <span className="text-primary">*</span>
-                    </label>
-                    <input type="text" id="ct-name" name="Name" required autoComplete="name" className={inputClass} />
-                  </div>
+                  <NameFields idPrefix="ct" />
 
-                  <div>
-                    <label htmlFor="ct-email" className="block text-sm font-semibold text-foreground mb-1.5">
-                      Email address <span className="text-primary">*</span>
-                    </label>
+                  <Field htmlFor="ct-email" label="Email address" required>
                     <input type="email" id="ct-email" name="Email" required autoComplete="email" className={inputClass} />
-                  </div>
+                  </Field>
 
-                  <div>
-                    <label htmlFor="ct-phone" className="block text-sm font-semibold text-foreground mb-1.5">
-                      Phone number <span className="text-muted-foreground font-normal">(optional)</span>
-                    </label>
-                    <input type="tel" id="ct-phone" name="Phone" autoComplete="tel" className={inputClass} />
-                  </div>
+                  <ContactPreferenceFields idPrefix="ct" />
 
-                  <div>
-                    <label htmlFor="ct-message" className="block text-sm font-semibold text-foreground mb-1.5">
-                      Message <span className="text-primary">*</span>
-                    </label>
+                  <Field htmlFor="ct-message" label="Message" required>
                     <textarea
                       id="ct-message"
                       name="Message"
                       required
                       className={`${inputClass} resize-y min-h-[120px]`}
                     />
-                  </div>
+                  </Field>
 
                   <button
                     type="submit"

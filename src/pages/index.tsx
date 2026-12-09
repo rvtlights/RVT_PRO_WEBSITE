@@ -5,6 +5,9 @@ import {
 } from 'lucide-react';
 import home from '@/content/pages/home.json';
 import { SITE_ORIGIN, FORM_ENDPOINT, withBase } from '@/lib/site';
+import {
+  Field, NameFields, AddressFields, ContactPreferenceFields, inputClass,
+} from '@/components/FormFields';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -438,41 +441,25 @@ export default function HomePage() {
                   <input type="hidden" name="_captcha" value="false" />
                   <input type="text" name="_honey" className="absolute left-[-9999px] opacity-0" tabIndex={-1} autoComplete="off" />
 
-                  <div>
-                    <label htmlFor="reg-name" className="block text-sm font-semibold text-foreground mb-1.5">
-                      Name <span className="text-primary">*</span>
-                    </label>
-                    <input
-                      type="text" id="reg-name" name="Name" required autoComplete="name"
-                      className="w-full rounded-xl border border-border bg-background text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
-                    />
-                  </div>
+                  <NameFields idPrefix="reg" />
 
-                  <div>
-                    <label htmlFor="reg-email" className="block text-sm font-semibold text-foreground mb-1.5">
-                      Email <span className="text-primary">*</span>
-                    </label>
+                  <Field htmlFor="reg-email" label="Email" required>
                     <input
                       type="email" id="reg-email" name="Email" required autoComplete="email"
-                      className="w-full rounded-xl border border-border bg-background text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                      className={inputClass}
                     />
-                  </div>
+                  </Field>
 
-                  <div>
-                    <label htmlFor="reg-address" className="block text-sm font-semibold text-foreground mb-1.5">Property Address</label>
-                    <input
-                      type="text" id="reg-address" name="Property Address" autoComplete="street-address"
-                      className="w-full rounded-xl border border-border bg-background text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
-                    />
-                  </div>
+                  <ContactPreferenceFields idPrefix="reg" />
 
-                  <div>
-                    <label htmlFor="reg-notes" className="block text-sm font-semibold text-foreground mb-1.5">Anything else? (optional)</label>
+                  <AddressFields idPrefix="reg" label="Property address" />
+
+                  <Field htmlFor="reg-notes" label="Anything else?" optional>
                     <textarea
                       id="reg-notes" name="Notes"
-                      className="w-full rounded-xl border border-border bg-background text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors resize-y min-h-[96px]"
+                      className={`${inputClass} resize-y min-h-[96px]`}
                     />
-                  </div>
+                  </Field>
 
                   <button
                     type="submit"

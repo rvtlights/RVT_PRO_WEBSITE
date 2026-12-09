@@ -3,6 +3,9 @@ import { motion } from 'motion/react';
 import { Check, Camera } from 'lucide-react';
 import quote from '@/content/pages/quote.json';
 import { SITE_ORIGIN, FORM_ENDPOINT } from '@/lib/site';
+import {
+  Field, NameFields, AddressFields, ContactPreferenceFields, inputClass,
+} from '@/components/FormFields';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
@@ -13,9 +16,6 @@ const stagger = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08 } },
 };
-
-const inputClass =
-  'w-full rounded-xl border border-border bg-background text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors placeholder:text-muted-foreground';
 
 export default function QuotePage() {
   const url = `${SITE_ORIGIN}/quote`;
@@ -108,54 +108,24 @@ export default function QuotePage() {
                     autoComplete="off"
                   />
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="q-name" className="block text-sm font-semibold text-foreground mb-1.5">
-                        Full name
-                      </label>
-                      <input type="text" id="q-name" name="Name" required autoComplete="name" className={inputClass} />
-                    </div>
-                    <div>
-                      <label htmlFor="q-phone" className="block text-sm font-semibold text-foreground mb-1.5">
-                        Phone number
-                      </label>
-                      <input type="tel" id="q-phone" name="Phone" required autoComplete="tel" className={inputClass} />
-                    </div>
-                  </div>
+                  <NameFields idPrefix="q" />
 
-                  <div>
-                    <label htmlFor="q-email" className="block text-sm font-semibold text-foreground mb-1.5">
-                      Email
-                    </label>
+                  <Field htmlFor="q-email" label="Email" required>
                     <input type="email" id="q-email" name="Email" required autoComplete="email" className={inputClass} />
-                  </div>
+                  </Field>
 
-                  <div>
-                    <label htmlFor="q-address" className="block text-sm font-semibold text-foreground mb-1.5">
-                      Home address
-                    </label>
-                    <input
-                      type="text"
-                      id="q-address"
-                      name="Address"
-                      placeholder="Street, city, ZIP"
-                      required
-                      autoComplete="street-address"
-                      className={inputClass}
-                    />
-                  </div>
+                  <ContactPreferenceFields idPrefix="q" />
 
-                  <div>
-                    <label htmlFor="q-details" className="block text-sm font-semibold text-foreground mb-1.5">
-                      Tell us about your project
-                    </label>
+                  <AddressFields idPrefix="q" label="Home address" required />
+
+                  <Field htmlFor="q-details" label="Tell us about your project" optional>
                     <textarea
                       id="q-details"
                       name="Project Details"
                       placeholder="Roofline only? Trees and a wreath? Rough size of the house? Anything helps."
                       className={`${inputClass} resize-y min-h-[96px]`}
                     />
-                  </div>
+                  </Field>
 
                   <div>
                     <label htmlFor="q-photo" className="block text-sm font-semibold text-foreground mb-1.5">
