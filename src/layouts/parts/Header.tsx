@@ -57,7 +57,7 @@ export default function Header() {
           {/* Logo */}
           <a href="/" className="flex items-center gap-3 min-w-0 shrink">
             <img
-              src="/airo-assets/images/logo/horizontal"
+              src="/images/logo.png"
               alt="RVT Lights Pro"
               className="block h-auto max-h-20 md:max-h-24 w-auto max-w-[160px] object-contain self-center"
             />

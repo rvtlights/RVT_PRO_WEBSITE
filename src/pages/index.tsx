@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import {
   Shield, Zap, CheckCircle, Home, TreePine, Sparkles, Archive, Check, Camera,
 } from 'lucide-react';
-import { home } from 'virtual:content';
+import home from '@/content/pages/home.json';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -77,7 +77,7 @@ export default function HomePage() {
         <section id="top" className="relative overflow-hidden" style={{ minHeight: '88vh' }}>
           {/* Background image */}
           <img
-            src="/airo-assets/images/pages/home/hero"
+            src="/images/hero.png"
             alt="Beautifully lit home at night with warm holiday lights"
             className="absolute inset-0 w-full h-full object-cover"
             loading="eager"

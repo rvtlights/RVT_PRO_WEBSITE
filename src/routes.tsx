@@ -1,5 +1,4 @@
 import { RouteObject } from 'react-router-dom';
-import { lazy } from 'react';
 import HomePage from './pages/index';
 import FaqPage from './pages/faq';
 // Eager import so renderToString doesn't hit a Suspense boundary on 404 routes

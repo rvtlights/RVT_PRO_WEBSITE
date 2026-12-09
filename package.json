@@ -1,13 +1,10 @@
 {
-  "name": "v8-app-template",
+  "name": "rvt-lights-pro-website",
   "version": "1.0.0",
   "type": "module",
-  "imports": {
-    "#airo/secrets": "./export-plugins/airo-secrets.ts"
-  },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/server/entry.ts",
+    "build": "vite build && vite build --ssr src/entry-server.tsx && tsx scripts/prerender.ts",
     "preview": "vite preview",
     "test": "vitest",
     "test:ui": "vitest --ui",
@@ -63,7 +60,6 @@
     "date-fns": "^4.1.0",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
-    "express": "^5.1.0",
     "html-to-image": "^1.11.11",
     "input-otp": "^1.4.2",
     "lexical": "^0.43.0",
@@ -86,18 +82,11 @@
     "zustand": "^5.0.2"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.6",
-    "@babel/generator": "^7.29.1",
-    "@babel/parser": "^7.29.3",
-    "@babel/traverse": "^7.29.0",
-    "@babel/types": "^7.29.0",
     "@eslint/js": "^9.16.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.5.2",
-    "@types/babel__core": "^7.20.5",
-    "@types/express": "^5.0.3",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",

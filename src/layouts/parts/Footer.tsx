@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <a href="/" className="inline-block mb-4">
               <img
-                src="/airo-assets/images/logo/horizontal"
+                src="/images/logo.png"
                 alt="RVT Lights Pro"
                 className="block h-auto max-h-28 w-auto max-w-[220px] object-contain self-center"
               />

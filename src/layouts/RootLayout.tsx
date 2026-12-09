@@ -23,8 +23,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <Website>
       <Helmet>
-        <title>RVTL Lights Pro</title>
-        <meta name="description" content="App Template" />
+        <title>RVT Lights Pro — Professional Holiday Lighting Installation</title>
+        <meta
+          name="description"
+          content="RVT Lights Pro designs, installs, maintains, and takes down premium holiday lighting for homes in Central Maryland. Fully insured. Free quote."
+        />
       </Helmet>
       <ScrollRestoration />
       <Header />

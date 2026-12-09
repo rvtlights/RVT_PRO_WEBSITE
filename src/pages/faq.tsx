@@ -2,7 +2,7 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
-import { faq } from 'virtual:content';
+import faq from '@/content/pages/faq.json';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
