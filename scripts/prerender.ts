@@ -28,6 +28,9 @@ interface SeoRoute {
 
 const routes: SeoRoute[] = [
   { path: "/", changefreq: "weekly", priority: 1.0 },
+  { path: "/services", changefreq: "monthly", priority: 0.8 },
+  { path: "/contact", changefreq: "monthly", priority: 0.8 },
+  { path: "/quote", changefreq: "monthly", priority: 0.8 },
   { path: "/faq", changefreq: "monthly", priority: 0.8 },
 ];
 

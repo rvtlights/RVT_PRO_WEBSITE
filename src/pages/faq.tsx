@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import faq from '@/content/pages/faq.json';
+import { SITE_ORIGIN } from '@/lib/site';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
@@ -15,7 +16,7 @@ const stagger = {
 };
 
 export default function FaqPage() {
-  const site = 'https://rvtlightspro.com';
+  const site = SITE_ORIGIN;
   const url = `${site}/faq`;
   const title = 'FAQ — RVT Lights Pro';
   const description = 'Answers to common questions about our holiday lighting installation, in-season repairs, takedown, and pricing.';

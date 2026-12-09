@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "eyebrow": "Decorations-As-A-Service",
+    "headline": "Custom-designed. Freshly installed. Every year.",
+    "subheadline": "RVT Lights Pro isn't a lighting retailer — we're a premium service. We custom design and fit every strand and prop to your specific property, guarantee a brand-new install each season, and handle everything from design through takedown. You just provide a power outlet."
+  },
+  "residential": {
+    "eyebrow": "Residential",
+    "headline": "Your home, designed and lit from scratch",
+    "body": "No two homes are the same, so no two installs are the same. We visit your property, measure every run, and design a lighting plan built specifically around your home's architecture, landscaping, and your personal style. Every strand and prop is custom-fitted — not pulled from a generic kit.",
+    "includedLabel": "What's included",
+    "included": [
+      { "id": "res-1", "text": "On-site design consultation & custom measurements" },
+      { "id": "res-2", "text": "Brand-new commercial-grade LED strands every season" },
+      { "id": "res-3", "text": "Custom-fitted roofline, eave, and gutter lighting" },
+      { "id": "res-4", "text": "Trees, shrubs, wreaths, garland & accent props" },
+      { "id": "res-5", "text": "Timer setup and on/off scheduling" },
+      { "id": "res-6", "text": "Free in-season repairs — we come to you" },
+      { "id": "res-7", "text": "Full takedown and storage after New Year's" }
+    ]
+  },
+  "commercial": {
+    "eyebrow": "Commercial",
+    "headline": "Large-scale displays, custom-built for your property",
+    "body": "Retail centers, office parks, HOA common areas, and hospitality properties trust RVT Lights Pro for premium holiday lighting that makes a real impression. We design every installation around your specific property and brand — not a template. And like our residential clients, you get a fresh new install every season.",
+    "includedLabel": "What's included",
+    "included": [
+      { "id": "com-1", "text": "On-site design and custom scope assessment" },
+      { "id": "com-2", "text": "Brand-new commercial-grade strands each season" },
+      { "id": "com-3", "text": "Custom-fitted facade, roofline & entrance lighting" },
+      { "id": "com-4", "text": "Tree wrapping, landscape lighting & prop placement" },
+      { "id": "com-5", "text": "Entrance arches, columns, and signage accents" },
+      { "id": "com-6", "text": "Programmable timers and smart controls" },
+      { "id": "com-7", "text": "Dedicated maintenance and rapid in-season response" },
+      { "id": "com-8", "text": "Full post-season removal and storage" }
+    ],
+    "pricing": {
+      "eyebrow": "Commercial pricing",
+      "title": "Custom quote",
+      "body": "Commercial projects are priced individually based on property size, scope, and timeline. Contact us for a free on-site assessment."
+    }
+  },
+  "process": {
+    "eyebrow": "Our process",
+    "headline": "Every install starts with a custom design",
+    "subheadline": "Before we hang a single light, one of our designers visits your property to measure every run, assess your architecture, and build a lighting plan fitted specifically to your home. You'll receive a detailed written proposal with itemized pricing — no pressure, no surprises.",
+    "steps": [
+      {
+        "id": "sp-1",
+        "num": "01",
+        "title": "Free site visit & design",
+        "description": "We come to you, measure your property, and design a custom lighting plan built around your specific home or building. No generic templates."
+      },
+      {
+        "id": "sp-2",
+        "num": "02",
+        "title": "Review your proposal",
+        "description": "We send a detailed written quote within 1–2 business days. Every strand, prop, and service line is itemized — review it at your own pace."
+      },
+      {
+        "id": "sp-3",
+        "num": "03",
+        "title": "We handle everything — you provide power",
+        "description": "Once you approve, we arrive with all equipment, install your custom display, and manage every detail through takedown. All you need is an outdoor power outlet."
+      }
+    ]
+  },
+  "guarantee": {
+    "eyebrow": "The DaaS guarantee",
+    "headline": "A fresh install. Every single year.",
+    "body": "Unlike buying lights yourself, our service guarantees you a brand-new custom installation each season. We store your equipment in our own inventory, and when you rebook, we redesign and reinstall from scratch — so your display always looks its best, never faded or dated.",
+    "bullets": [
+      { "id": "g-1", "text": "New commercial-grade strands every season" },
+      { "id": "g-2", "text": "Redesigned and refitted to your property each year" },
+      { "id": "g-3", "text": "We own and store all equipment — nothing for you to manage" },
+      { "id": "g-4", "text": "One power outlet is all you need to provide" }
+    ]
+  },
+  "cta": {
+    "headline": "Ready to light up your property?",
+    "body": "Get a free, no-obligation quote. We respond within 1–2 business days.",
+    "buttonLabel": "Get a free quote",
+    "buttonHref": "/quote"
+  }
+}

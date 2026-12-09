@@ -4,6 +4,7 @@ import {
   Shield, Zap, CheckCircle, Home, TreePine, Sparkles, Archive, Check, Camera,
 } from 'lucide-react';
 import home from '@/content/pages/home.json';
+import { SITE_ORIGIN, FORM_ENDPOINT } from '@/lib/site';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -33,7 +34,7 @@ const serviceIconMap: Record<string, React.ReactNode> = {
 };
 
 export default function HomePage() {
-  const site = 'https://rvtlightspro.com';
+  const site = SITE_ORIGIN;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -116,7 +117,7 @@ export default function HomePage() {
               </motion.p>
               <motion.div variants={fadeUp} className="flex flex-wrap gap-4 mb-6">
                 <a
-                  href="#quote"
+                  href="/quote"
                   className="inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-primary text-primary-foreground hover:-translate-y-px hover:shadow-xl transition-all duration-150"
                 >
                   {home.hero.ctaPrimary}
@@ -277,8 +278,73 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ── RECENT INSTALLS ── */}
+        <section id="recent-installs" className="py-20 md:py-28 bg-background">
+          <div className="mx-auto max-w-[1160px] px-7">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-80px' }}
+              variants={stagger}
+              className="mb-12 max-w-[640px]"
+            >
+              <motion.p variants={fadeUp} className="font-mono text-[12.5px] font-semibold tracking-[0.14em] uppercase text-primary mb-3">
+                {home.recentInstalls.eyebrow}
+              </motion.p>
+              <motion.h2
+                variants={fadeUp}
+                className="font-heading font-bold text-foreground mb-4"
+                style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.5rem)', letterSpacing: '-0.01em' }}
+              >
+                {home.recentInstalls.headline}
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-muted-foreground text-[17px]">
+                {home.recentInstalls.subheadline}
+              </motion.p>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-60px' }}
+              variants={stagger}
+              className="grid gap-5 sm:grid-cols-2"
+            >
+              {home.recentInstalls.photos.map((photo) => (
+                <motion.figure
+                  key={photo.id}
+                  variants={fadeUp}
+                  className="overflow-hidden rounded-2xl border border-border bg-card"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="block w-full h-full object-cover aspect-[4/3] transition-transform duration-500 hover:scale-[1.03]"
+                  />
+                </motion.figure>
+              ))}
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              className="mt-10"
+            >
+              <a
+                href={home.recentInstalls.ctaHref}
+                className="inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-primary text-primary-foreground hover:-translate-y-px hover:shadow-xl transition-all duration-150"
+              >
+                {home.recentInstalls.ctaLabel}
+              </a>
+            </motion.div>
+          </div>
+        </section>
+
         {/* ── ABOUT ── */}
-        <section id="about" className="py-20 md:py-28 bg-background">
+        <section id="about" className="py-20 md:py-28 bg-card">
           <div className="mx-auto max-w-[1160px] px-7">
             <motion.div
               initial="hidden"
@@ -307,7 +373,7 @@ export default function HomePage() {
               </div>
 
               {/* Card */}
-              <motion.div variants={fadeUp} className="rounded-2xl p-8 bg-card border border-border">
+              <motion.div variants={fadeUp} className="rounded-2xl p-8 bg-background border border-border">
                 <p className="font-mono text-[11.5px] font-semibold tracking-[0.12em] uppercase text-accent mb-3">
                   {home.about.card.eyebrow}
                 </p>
@@ -329,8 +395,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── QUOTE FORM ── */}
-        <section id="quote" className="py-20 md:py-28 bg-card border-t border-border">
+        {/* ── 2027 REGISTRATION ── */}
+        <section id="register" className="py-20 md:py-28 bg-background border-t border-border">
           <div className="mx-auto max-w-[1160px] px-7">
             <motion.div
               initial="hidden"
@@ -342,20 +408,20 @@ export default function HomePage() {
               {/* Intro */}
               <div>
                 <motion.p variants={fadeUp} className="font-mono text-[12.5px] font-semibold tracking-[0.14em] uppercase text-primary mb-3">
-                  {home.quote.eyebrow}
+                  {home.register.eyebrow}
                 </motion.p>
                 <motion.h2
                   variants={fadeUp}
                   className="font-heading font-bold text-foreground mb-5"
                   style={{ fontSize: 'clamp(1.8rem, 3vw, 2.3rem)', letterSpacing: '-0.01em' }}
                 >
-                  {home.quote.headline}
+                  {home.register.headline}
                 </motion.h2>
                 <motion.p variants={fadeUp} className="text-muted-foreground text-[16.5px] mb-7">
-                  {home.quote.body}
+                  {home.register.body}
                 </motion.p>
                 <motion.ul variants={stagger} className="grid gap-4">
-                  {home.quote.bullets.map((b) => (
+                  {home.register.bullets.map((b) => (
                     <motion.li key={b.id} variants={fadeUp} className="flex gap-3 items-start text-sm text-foreground">
                       <Check size={18} className="flex-none mt-0.5 text-accent" />
                       <span>{b.text}</span>
@@ -365,90 +431,56 @@ export default function HomePage() {
               </div>
 
               {/* Form card */}
-              <motion.div variants={fadeUp} className="bg-background border border-border rounded-2xl p-8">
-                <form
-                  action="https://formsubmit.co/noreply@rvtlights.com"
-                  method="POST"
-                  encType="multipart/form-data"
-                  className="space-y-5"
-                >
-                  <input type="hidden" name="_subject" value="New Free Quote Request — RVT Lights" />
+              <motion.div variants={fadeUp} className="bg-card border border-border rounded-2xl p-8">
+                <form action={FORM_ENDPOINT} method="POST" className="space-y-5">
+                  <input type="hidden" name="_subject" value="2027 Early Access Registration — RVT Lights Pro" />
                   <input type="hidden" name="_template" value="table" />
                   <input type="hidden" name="_captcha" value="false" />
                   <input type="text" name="_honey" className="absolute left-[-9999px] opacity-0" tabIndex={-1} autoComplete="off" />
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="rvt-name" className="block text-sm font-semibold text-foreground mb-1.5">Full name</label>
-                      <input
-                        type="text" id="rvt-name" name="Name" required
-                        className="w-full rounded-xl border border-border bg-card text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="rvt-phone" className="block text-sm font-semibold text-foreground mb-1.5">Phone number</label>
-                      <input
-                        type="tel" id="rvt-phone" name="Phone" required
-                        className="w-full rounded-xl border border-border bg-card text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="rvt-email" className="block text-sm font-semibold text-foreground mb-1.5">Email</label>
-                      <input
-                        type="email" id="rvt-email" name="Email" required
-                        className="w-full rounded-xl border border-border bg-card text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="rvt-timeframe" className="block text-sm font-semibold text-foreground mb-1.5">When do you want it up?</label>
-                      <select
-                        id="rvt-timeframe" name="Preferred Timeframe"
-                        className="w-full rounded-xl border border-border bg-card text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
-                      >
-                        <option>Before November</option>
-                        <option>Early November</option>
-                        <option>Mid-to-late November</option>
-                        <option>Early December</option>
-                        <option>I'm flexible</option>
-                      </select>
-                    </div>
-                  </div>
-
                   <div>
-                    <label htmlFor="rvt-address" className="block text-sm font-semibold text-foreground mb-1.5">Home address</label>
+                    <label htmlFor="reg-name" className="block text-sm font-semibold text-foreground mb-1.5">
+                      Name <span className="text-primary">*</span>
+                    </label>
                     <input
-                      type="text" id="rvt-address" name="Address" placeholder="Street, city, ZIP" required
-                      className="w-full rounded-xl border border-border bg-card text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors placeholder:text-muted-foreground"
+                      type="text" id="reg-name" name="Name" required autoComplete="name"
+                      className="w-full rounded-xl border border-border bg-background text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="rvt-details" className="block text-sm font-semibold text-foreground mb-1.5">Tell us about your project</label>
+                    <label htmlFor="reg-email" className="block text-sm font-semibold text-foreground mb-1.5">
+                      Email <span className="text-primary">*</span>
+                    </label>
+                    <input
+                      type="email" id="reg-email" name="Email" required autoComplete="email"
+                      className="w-full rounded-xl border border-border bg-background text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="reg-address" className="block text-sm font-semibold text-foreground mb-1.5">Property Address</label>
+                    <input
+                      type="text" id="reg-address" name="Property Address" autoComplete="street-address"
+                      className="w-full rounded-xl border border-border bg-background text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="reg-notes" className="block text-sm font-semibold text-foreground mb-1.5">Anything else? (optional)</label>
                     <textarea
-                      id="rvt-details" name="Project Details"
-                      placeholder="Roofline only? Trees and a wreath? Rough size of the house? Anything helps."
-                      className="w-full rounded-xl border border-border bg-card text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors placeholder:text-muted-foreground resize-y min-h-[96px]"
+                      id="reg-notes" name="Notes"
+                      className="w-full rounded-xl border border-border bg-background text-foreground px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors resize-y min-h-[96px]"
                     />
-                  </div>
-
-                  <div>
-                    <label htmlFor="rvt-photo" className="block text-sm font-semibold text-foreground mb-1.5">Upload a photo of your house</label>
-                    <div className="border-2 border-dashed border-border rounded-xl p-5 text-center bg-card">
-                      <input type="file" id="rvt-photo" name="attachment1" accept="image/*" className="w-full text-sm text-muted-foreground" />
-                      <p className="text-xs text-muted-foreground mt-2">A daytime photo of the front of your house works best. JPG or PNG, up to 5MB.</p>
-                    </div>
                   </div>
 
                   <button
                     type="submit"
                     className="w-full rounded-full py-4 text-[15.5px] font-semibold bg-primary text-primary-foreground hover:-translate-y-px hover:shadow-xl transition-all duration-150"
                   >
-                    {home.quote.submitLabel}
+                    {home.register.submitLabel}
                   </button>
-                  <p className="text-xs text-muted-foreground text-center">{home.quote.fineprint}</p>
+                  <p className="text-xs text-muted-foreground text-center">{home.register.fineprint}</p>
                 </form>
               </motion.div>
             </motion.div>

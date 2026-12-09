@@ -13,9 +13,10 @@ export default function Header() {
   }, []);
 
   const navLinks = [
-    { label: 'Services', href: '#services' },
-    { label: 'How it works', href: '#process' },
-    { label: 'About us', href: '#about' },
+    { label: 'Services', href: '/services' },
+    { label: 'How it works', href: '/#process' },
+    { label: 'About us', href: '/#about' },
+    { label: 'Contact', href: '/contact' },
     { label: 'FAQ', href: '/faq' },
   ];
 
@@ -27,12 +28,12 @@ export default function Header() {
           className="relative z-50 flex items-center justify-center gap-2 px-8 py-4 text-center text-sm font-medium bg-destructive text-destructive-foreground"
         >
           <span>
-            🎄 <strong>Early Bird Special</strong> — book a pre-November install date and save 10%.{' '}
+            🎄 We&apos;re fully booked for 2026 — maintenance &amp; takedown season is underway.{' '}
             <a
-              href="#quote"
+              href="/#register"
               className="font-bold underline underline-offset-2 hover:no-underline text-destructive-foreground"
             >
-              Get your free quote →
+              Register for 2027 →
             </a>
           </span>
           <button
@@ -83,10 +84,10 @@ export default function Header() {
           {/* CTA + Hamburger */}
           <div className="flex items-center gap-3">
             <a
-              href="#quote"
+              href="/#register"
               className="hidden sm:inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold bg-primary text-primary-foreground transition-all duration-150 hover:-translate-y-px hover:shadow-lg"
             >
-              Get a Free Quote
+              Register for 2027
             </a>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
@@ -116,11 +117,11 @@ export default function Header() {
                 </a>
               ))}
               <a
-                href="#quote"
+                href="/#register"
                 onClick={() => setMenuOpen(false)}
                 className="mt-3 flex items-center justify-center rounded-full py-3 text-sm font-semibold bg-primary text-primary-foreground"
               >
-                Free quote →
+                Register for 2027 →
               </a>
             </nav>
           </div>

@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "eyebrow": "Get in touch",
+    "headline": "Let's design your display",
+    "subheadline": "Have a question about our service or ready to book a free site visit? Reach out — we respond within 1–2 business days."
+  },
+  "details": [
+    {
+      "id": "c-phone",
+      "icon": "phone",
+      "label": "Phone",
+      "value": "(240) 875-0448",
+      "href": "tel:12408750448"
+    },
+    {
+      "id": "c-email",
+      "icon": "mail",
+      "label": "Email",
+      "value": "info@rvtlights.com",
+      "href": "mailto:info@rvtlights.com"
+    },
+    {
+      "id": "c-area",
+      "icon": "map-pin",
+      "label": "Service area",
+      "value": "Central Maryland",
+      "note": "We serve homeowners and commercial properties throughout Central Maryland, including Howard, Montgomery, Anne Arundel, and Carroll counties."
+    },
+    {
+      "id": "c-hours",
+      "icon": "clock",
+      "label": "Hours",
+      "value": "Mon – Fri, 8 am – 6 pm"
+    }
+  ],
+  "form": {
+    "headline": "Send us a message",
+    "subheadline": "We'll get back to you within 1–2 business days.",
+    "submitLabel": "Send message"
+  },
+  "quoteCta": {
+    "eyebrow": "Need a price?",
+    "headline": "Get a free, detailed quote",
+    "body": "For the fastest response on pricing, use our quote form. Tell us about your property and we'll schedule a free site visit to design your custom display and give you your price on the spot.",
+    "buttonLabel": "Request a free quote",
+    "buttonHref": "/quote"
+  }
+}

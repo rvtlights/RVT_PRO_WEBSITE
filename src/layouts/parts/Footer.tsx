@@ -27,11 +27,12 @@ export default function Footer() {
             </h4>
             <ul className="grid gap-2.5">
               {[
-                { label: 'Services', href: '#services' },
-                { label: 'How it works', href: '#process' },
-                { label: 'About us', href: '#about' },
+                { label: 'Services', href: '/services' },
+                { label: 'How it works', href: '/#process' },
+                { label: 'About us', href: '/#about' },
+                { label: 'Contact', href: '/contact' },
                 { label: 'FAQ', href: '/faq' },
-                { label: 'Free quote', href: '#quote' },
+                { label: 'Free quote', href: '/quote' },
               ].map((link) => (
                 <li key={link.label}>
                   <a

@@ -1,0 +1,12 @@
+{
+  "eyebrow": "2027 Early Access",
+  "headline": "Reserve your spot for next season",
+  "body": "We're fully booked for 2026 — but we're already building our 2027 client list. Register now and you'll be first in line when scheduling opens. Existing clients get priority placement.",
+  "bullets": [
+    { "id": "qb-1", "text": "Priority booking before we open to the public" },
+    { "id": "qb-2", "text": "Lock in 2026 pricing — no rate increases for returning clients" },
+    { "id": "qb-3", "text": "We'll reach out in late summer 2027 to confirm your install date" }
+  ],
+  "submitLabel": "Request My Free Quote",
+  "fineprint": "No payment required. We'll contact you when 2027 scheduling opens."
+}
