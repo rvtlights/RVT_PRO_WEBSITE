@@ -25,6 +25,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # The site is served from the GitHub Pages project URL
+          # (rvtlights.github.io/RVT_PRO_WEBSITE/) until DNS for
+          # rvtlightspro.com is pointed at GitHub Pages. Once the custom
+          # domain is live, delete these two lines so the site builds for
+          # the domain root.
+          SITE_BASE: /RVT_PRO_WEBSITE/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

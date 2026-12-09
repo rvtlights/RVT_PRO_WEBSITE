@@ -3,6 +3,11 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig(({ isSsrBuild }) => ({
+  // "/" for the custom domain (rvtlightspro.com). Set SITE_BASE to deploy
+  // under a sub-path, e.g. the GitHub Pages project URL
+  // /RVT_PRO_WEBSITE/. Surfaces to the app as import.meta.env.BASE_URL.
+  base: process.env.SITE_BASE || "/",
+
   plugins: [react()],
 
   resolve: {

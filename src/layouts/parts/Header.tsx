@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { withBase } from '@/lib/site';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -13,11 +14,11 @@ export default function Header() {
   }, []);
 
   const navLinks = [
-    { label: 'Services', href: '/services' },
-    { label: 'How it works', href: '/#process' },
-    { label: 'About us', href: '/#about' },
-    { label: 'Contact', href: '/contact' },
-    { label: 'FAQ', href: '/faq' },
+    { label: 'Services', href: withBase('/services') },
+    { label: 'How it works', href: withBase('/#process') },
+    { label: 'About us', href: withBase('/#about') },
+    { label: 'Contact', href: withBase('/contact') },
+    { label: 'FAQ', href: withBase('/faq') },
   ];
 
   return (
@@ -30,7 +31,7 @@ export default function Header() {
           <span>
             🎄 We&apos;re fully booked for 2026 — maintenance &amp; takedown season is underway.{' '}
             <a
-              href="/#register"
+              href={withBase('/#register')}
               className="font-bold underline underline-offset-2 hover:no-underline text-destructive-foreground"
             >
               Register for 2027 →
@@ -56,9 +57,9 @@ export default function Header() {
       >
         <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-4 px-7 py-4">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-3 min-w-0 shrink">
+          <a href={withBase('/')} className="flex items-center gap-3 min-w-0 shrink">
             <img
-              src="/images/logo.png"
+              src={withBase('/images/logo.png')}
               alt="RVT Lights Pro"
               className="block h-auto max-h-20 md:max-h-24 w-auto max-w-[160px] object-contain self-center"
             />
@@ -84,7 +85,7 @@ export default function Header() {
           {/* CTA + Hamburger */}
           <div className="flex items-center gap-3">
             <a
-              href="/#register"
+              href={withBase('/#register')}
               className="hidden sm:inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold bg-primary text-primary-foreground transition-all duration-150 hover:-translate-y-px hover:shadow-lg"
             >
               Register for 2027
@@ -117,7 +118,7 @@ export default function Header() {
                 </a>
               ))}
               <a
-                href="/#register"
+                href={withBase('/#register')}
                 onClick={() => setMenuOpen(false)}
                 className="mt-3 flex items-center justify-center rounded-full py-3 text-sm font-semibold bg-primary text-primary-foreground"
               >

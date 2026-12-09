@@ -2,6 +2,28 @@
 export const SITE_ORIGIN = 'https://rvtlightspro.com';
 
 /**
+ * Deployment base path, without a trailing slash.
+ *
+ * Normally "" (the site lives at the domain root). When the build sets
+ * SITE_BASE — e.g. the GitHub Pages project URL at
+ * /RVT_PRO_WEBSITE/ before DNS cutover — Vite exposes it as BASE_URL and
+ * every internal link and asset path has to carry that prefix.
+ */
+export const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+/**
+ * Prefix a root-relative path with the deployment base.
+ *
+ * Use for every internal href and for assets served out of public/
+ * (Vite only rewrites asset URLs it can see at build time, not strings
+ * like "/images/logo.png"). External URLs and bare hashes pass through.
+ */
+export function withBase(path: string): string {
+  if (!path.startsWith('/')) return path;
+  return `${BASE_PATH}${path}`;
+}
+
+/**
  * Form submissions.
  *
  * The Airo-hosted site posted to server-side endpoints (/api/contact,

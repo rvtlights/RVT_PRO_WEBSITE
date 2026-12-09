@@ -73,7 +73,24 @@ Deploys to **GitHub Pages** automatically via
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push
 to `master`.
 
-One-time setup (can't be done from git):
+### Base path (important)
+
+The site is built for the **domain root** by default. While it is served
+from the GitHub Pages *project* URL
+(`rvtlights.github.io/RVT_PRO_WEBSITE/`), every asset and internal link
+needs that sub-path prefix, so the workflow builds with:
+
+```bash
+SITE_BASE=/RVT_PRO_WEBSITE/ npm run build
+```
+
+**After DNS is pointed at GitHub Pages**, delete the `SITE_BASE` env
+block from [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+so the site builds for `rvtlightspro.com` at the root. Leaving it set
+would prefix every URL with `/RVT_PRO_WEBSITE/` on the real domain and
+break the site.
+
+### One-time setup (can't be done from git)
 
 1. In the GitHub repo settings → **Pages**, set the source to **GitHub
    Actions**.

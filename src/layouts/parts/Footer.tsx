@@ -1,3 +1,5 @@
+import { withBase } from '@/lib/site';
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -8,9 +10,9 @@ export default function Footer() {
         <div className="grid gap-10 pb-10 border-b border-border md:grid-cols-[1.3fr_1fr_1fr]">
           {/* Brand */}
           <div>
-            <a href="/" className="inline-block mb-4">
+            <a href={withBase('/')} className="inline-block mb-4">
               <img
-                src="/images/logo.png"
+                src={withBase('/images/logo.png')}
                 alt="RVT Lights Pro"
                 className="block h-auto max-h-28 w-auto max-w-[220px] object-contain self-center"
               />
@@ -27,12 +29,12 @@ export default function Footer() {
             </h4>
             <ul className="grid gap-2.5">
               {[
-                { label: 'Services', href: '/services' },
-                { label: 'How it works', href: '/#process' },
-                { label: 'About us', href: '/#about' },
-                { label: 'Contact', href: '/contact' },
-                { label: 'FAQ', href: '/faq' },
-                { label: 'Free quote', href: '/quote' },
+                { label: 'Services', href: withBase('/services') },
+                { label: 'How it works', href: withBase('/#process') },
+                { label: 'About us', href: withBase('/#about') },
+                { label: 'Contact', href: withBase('/contact') },
+                { label: 'FAQ', href: withBase('/faq') },
+                { label: 'Free quote', href: withBase('/quote') },
               ].map((link) => (
                 <li key={link.label}>
                   <a

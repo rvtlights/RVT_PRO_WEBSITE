@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import faq from '@/content/pages/faq.json';
-import { SITE_ORIGIN } from '@/lib/site';
+import { SITE_ORIGIN, withBase } from '@/lib/site';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
@@ -122,7 +122,7 @@ export default function FaqPage() {
               </motion.p>
               <motion.div variants={fadeUp}>
                 <a
-                  href={faq.cta.buttonHref}
+                  href={withBase(faq.cta.buttonHref)}
                   className="inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-primary text-primary-foreground hover:-translate-y-px hover:shadow-xl transition-all duration-150"
                 >
                   {faq.cta.buttonLabel}

@@ -33,7 +33,11 @@ const routeTree: RouteObject[] = [
   },
 ];
 
-const router = createBrowserRouter(routeTree);
+// basename keeps routing correct when the site is served under a sub-path
+// (the GitHub Pages project URL). It is "/" for the custom domain.
+const router = createBrowserRouter(routeTree, {
+  basename: import.meta.env.BASE_URL,
+});
 
 export default function App() {
   return <RouterProvider router={router} />;

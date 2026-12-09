@@ -4,7 +4,7 @@ import {
   Shield, Zap, CheckCircle, Home, TreePine, Sparkles, Archive, Check, Camera,
 } from 'lucide-react';
 import home from '@/content/pages/home.json';
-import { SITE_ORIGIN, FORM_ENDPOINT } from '@/lib/site';
+import { SITE_ORIGIN, FORM_ENDPOINT, withBase } from '@/lib/site';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -78,7 +78,7 @@ export default function HomePage() {
         <section id="top" className="relative overflow-hidden" style={{ minHeight: '88vh' }}>
           {/* Background image */}
           <img
-            src="/images/hero.png"
+            src={withBase('/images/hero.png')}
             alt="Beautifully lit home at night with warm holiday lights"
             className="absolute inset-0 w-full h-full object-cover"
             loading="eager"
@@ -117,7 +117,7 @@ export default function HomePage() {
               </motion.p>
               <motion.div variants={fadeUp} className="flex flex-wrap gap-4 mb-6">
                 <a
-                  href="/quote"
+                  href={withBase('/quote')}
                   className="inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-primary text-primary-foreground hover:-translate-y-px hover:shadow-xl transition-all duration-150"
                 >
                   {home.hero.ctaPrimary}
@@ -317,7 +317,7 @@ export default function HomePage() {
                   className="overflow-hidden rounded-2xl border border-border bg-card"
                 >
                   <img
-                    src={photo.src}
+                    src={withBase(photo.src)}
                     alt={photo.alt}
                     loading="lazy"
                     className="block w-full h-full object-cover aspect-[4/3] transition-transform duration-500 hover:scale-[1.03]"
@@ -334,7 +334,7 @@ export default function HomePage() {
               className="mt-10"
             >
               <a
-                href={home.recentInstalls.ctaHref}
+                href={withBase(home.recentInstalls.ctaHref)}
                 className="inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold bg-primary text-primary-foreground hover:-translate-y-px hover:shadow-xl transition-all duration-150"
               >
                 {home.recentInstalls.ctaLabel}

@@ -2,7 +2,7 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion } from 'motion/react';
 import { Check, Home, Building2 } from 'lucide-react';
 import services from '@/content/pages/services.json';
-import { SITE_ORIGIN } from '@/lib/site';
+import { SITE_ORIGIN, withBase } from '@/lib/site';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -277,7 +277,7 @@ export default function ServicesPage() {
               </motion.p>
               <motion.a
                 variants={fadeUp}
-                href={services.cta.buttonHref}
+                href={withBase(services.cta.buttonHref)}
                 className="inline-flex items-center justify-center rounded-full px-8 py-4 text-[15.5px] font-semibold bg-primary text-primary-foreground hover:-translate-y-px hover:shadow-xl transition-all duration-150"
               >
                 {services.cta.buttonLabel}
