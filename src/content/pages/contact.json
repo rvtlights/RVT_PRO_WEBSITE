@@ -25,12 +25,6 @@
       "label": "Service area",
       "value": "Central Maryland",
       "note": "We serve homeowners and commercial properties throughout Central Maryland, including Howard, Montgomery, Anne Arundel, and Carroll counties."
-    },
-    {
-      "id": "c-hours",
-      "icon": "clock",
-      "label": "Hours",
-      "value": "Mon – Fri, 8 am – 6 pm"
     }
   ],
   "form": {

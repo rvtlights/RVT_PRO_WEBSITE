@@ -1,6 +1,6 @@
 import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion } from 'motion/react';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import contact from '@/content/pages/contact.json';
 import { SITE_ORIGIN, FORM_ENDPOINT, withBase } from '@/lib/site';
 
@@ -18,7 +18,6 @@ const iconMap: Record<string, React.ReactNode> = {
   phone: <Phone size={20} />,
   mail: <Mail size={20} />,
   'map-pin': <MapPin size={20} />,
-  clock: <Clock size={20} />,
 };
 
 const inputClass =
