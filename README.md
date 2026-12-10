@@ -94,10 +94,13 @@ In the Cloudflare dashboard → the Worker → **Settings → Variables and Secr
 | --- | --- | --- |
 | `RESEND_API_KEY` | yes | Resend API key. Add as an **encrypted** variable. |
 | `NOTIFY_TO` | no | Where leads are sent. Defaults to `info@rvtlights.com`. |
-| `MAIL_FROM` | no | Sender. Defaults to `RVT Lights Pro <noreply@rvtlights.com>`. Must be on a domain verified in Resend. |
+| `MAIL_FROM` | no | Sender. Defaults to `RVT Lights Pro <noreply@rvtlightspro.com>`. Must be on a domain verified in Resend. |
 
-You must also **verify the sending domain in Resend** (add the DNS records
-it gives you) before any mail will deliver.
+You must also **verify `rvtlightspro.com` in Resend** before any mail will
+deliver. Verify the website domain, not `rvtlights.com` — that one hosts the
+live Microsoft 365 mailboxes and should be left alone. Resend's records land
+on a `send.` subdomain plus one `resend._domainkey` TXT, so the existing root
+SPF record is untouched.
 
 ### Testing forms locally
 

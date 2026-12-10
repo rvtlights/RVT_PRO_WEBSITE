@@ -27,7 +27,10 @@ export interface Env {
 }
 
 const DEFAULT_NOTIFY_TO = 'info@rvtlights.com';
-const DEFAULT_MAIL_FROM = 'RVT Lights Pro <noreply@rvtlights.com>';
+// Sends from the website domain, not rvtlights.com: that domain carries
+// the live Microsoft 365 mailboxes and we don't want Resend's DNS records
+// anywhere near it. Replies still go to info@rvtlights.com via reply_to.
+const DEFAULT_MAIL_FROM = 'RVT Lights Pro <noreply@rvtlightspro.com>';
 const REPLY_TO = 'info@rvtlights.com';
 const PHONE = '(240) 875-0448';
 
