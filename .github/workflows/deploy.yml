@@ -1,4 +1,10 @@
-name: Deploy to GitHub Pages
+# Interim visual preview only.
+#
+# GitHub Pages serves static files and cannot run the Pages Function in
+# functions/api/submit.ts, so FORMS DO NOT WORK on this deployment — a
+# submission 404s. Production is Cloudflare Pages (see README).
+# Delete this workflow once Cloudflare Pages is live.
+name: Deploy to GitHub Pages (preview — forms disabled)
 
 on:
   push:

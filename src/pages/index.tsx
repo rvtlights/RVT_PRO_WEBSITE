@@ -436,9 +436,7 @@ export default function HomePage() {
               {/* Form card */}
               <motion.div variants={fadeUp} className="bg-card border border-border rounded-2xl p-8">
                 <form action={FORM_ENDPOINT} method="POST" className="space-y-5">
-                  <input type="hidden" name="_subject" value="2027 Early Access Registration — RVT Lights Pro" />
-                  <input type="hidden" name="_template" value="table" />
-                  <input type="hidden" name="_captcha" value="false" />
+                  <input type="hidden" name="_form" value="register" />
                   <input type="text" name="_honey" className="absolute left-[-9999px] opacity-0" tabIndex={-1} autoComplete="off" />
 
                   <NameFields idPrefix="reg" />

@@ -26,16 +26,15 @@ export function withBase(path: string): string {
 /**
  * Form submissions.
  *
- * The Airo-hosted site posted to server-side endpoints (/api/contact,
- * /api/quote-page, /api/register-2027). Those live on GoDaddy's
- * infrastructure and disappear with the subscription, so forms now post
- * directly to FormSubmit, which emails each submission to the address
- * below. No server required.
+ * Posts to our own Cloudflare Pages Function (functions/api/submit.ts),
+ * which emails the lead to the business and sends the customer an
+ * acknowledgement via Resend, then redirects to /thank-you.
  *
- * First submission to a new address triggers a one-time confirmation
- * email from FormSubmit that must be accepted before delivery starts.
+ * This only works on Cloudflare Pages — `npm run dev` and `vite preview`
+ * serve static files with no function runtime, so submitting locally
+ * 405s. Use `npm run preview:cf` to exercise the real handler.
  */
-export const FORM_ENDPOINT = 'https://formsubmit.co/info@rvtlights.com';
+export const FORM_ENDPOINT = '/api/submit';
 
 export const CONTACT = {
   email: 'info@rvtlights.com',

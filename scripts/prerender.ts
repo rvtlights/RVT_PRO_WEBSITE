@@ -34,6 +34,9 @@ const routes: SeoRoute[] = [
   { path: "/faq", changefreq: "monthly", priority: 0.8 },
 ];
 
+/** Prerendered but deliberately absent from sitemap.xml (noindex). */
+const unlistedRoutes = ["/thank-you"];
+
 function outputPathFor(routePath: string): string {
   if (routePath === "/") return path.join(distDir, "index.html");
   return path.join(distDir, routePath.replace(/^\//, ""), "index.html");
@@ -91,6 +94,9 @@ async function main(): Promise<void> {
 
   for (const route of routes) {
     await renderRoute(mod.render, template, route.path);
+  }
+  for (const path of unlistedRoutes) {
+    await renderRoute(mod.render, template, path);
   }
 
   // GitHub Pages serves 404.html for any unmatched path.

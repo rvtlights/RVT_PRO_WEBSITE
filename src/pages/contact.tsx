@@ -129,9 +129,7 @@ export default function ContactPage() {
                 <p className="text-sm text-muted-foreground mb-6">{contact.form.subheadline}</p>
 
                 <form action={FORM_ENDPOINT} method="POST" className="space-y-5">
-                  <input type="hidden" name="_subject" value="New Contact Message — RVT Lights Pro" />
-                  <input type="hidden" name="_template" value="table" />
-                  <input type="hidden" name="_captcha" value="false" />
+                  <input type="hidden" name="_form" value="contact" />
                   <input
                     type="text"
                     name="_honey"

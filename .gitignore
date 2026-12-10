@@ -79,3 +79,7 @@ pids
 
 # Turnscript platform execution scripts (never commit/deploy)
 .airo/turnscript-*
+
+# Cloudflare local secrets
+.dev.vars
+.wrangler/

@@ -67,11 +67,78 @@ The result is a plain folder of static files — `dist/index.html`,
 npm run preview    # serve dist/ locally to sanity-check the production build
 ```
 
+## Forms and email
+
+All three forms (homepage 2027 registration, `/quote`, `/contact`) POST to
+`/api/submit`, a Cloudflare Pages Function in
+[`functions/api/submit.ts`](functions/api/submit.ts). For each submission it:
+
+1. emails the lead to the business — if this fails the visitor is sent to
+   `/thank-you?error=1` telling them to phone instead, so a lead is never
+   lost silently;
+2. emails the customer a branded acknowledgement — best effort, a failure
+   here is logged but never fails the submission;
+3. redirects to `/thank-you`.
+
+Mail is sent through [Resend](https://resend.com). The forms are plain
+HTML POSTs, so they work with JavaScript disabled.
+
+### Required setup
+
+In the Cloudflare Pages project → **Settings → Environment variables**:
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `RESEND_API_KEY` | yes | Resend API key. Add as an **encrypted** variable. |
+| `NOTIFY_TO` | no | Where leads are sent. Defaults to `info@rvtlights.com`. |
+| `MAIL_FROM` | no | Sender. Defaults to `RVT Lights Pro <noreply@rvtlights.com>`. Must be on a domain verified in Resend. |
+
+You must also **verify the sending domain in Resend** (add the DNS records
+it gives you) before any mail will deliver.
+
+### Testing forms locally
+
+`npm run dev` and `npm run preview` serve static files only — there is no
+function runtime, so submitting a form 405s. To exercise the real handler:
+
+```bash
+echo "RESEND_API_KEY=re_your_key" > .dev.vars   # gitignored
+npm run preview:cf
+```
+
+### Changing the auto-reply wording
+
+The acknowledgement copy lives in the `FORMS` map at the top of
+`functions/api/submit.ts` — one entry per form type with its subject,
+opening line, and "what happens next" steps.
+
 ## Deployment
 
-Deploys to **GitHub Pages** automatically via
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push
-to `master`.
+Production is **Cloudflare Pages**, which (unlike GitHub Pages) can run the
+form handler in `functions/`.
+
+### Cloudflare Pages setup
+
+1. In the Cloudflare dashboard → **Workers & Pages → Create → Pages →
+   Connect to Git**, pick this repo.
+2. Build settings:
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Node version: `22` (set `NODE_VERSION=22` if the default is older)
+   - Leave `SITE_BASE` unset — Cloudflare serves from the domain root.
+3. Add the environment variables from **Forms and email** above.
+4. Add `rvtlightspro.com` under **Custom domains**, then point DNS at
+   Cloudflare as instructed there.
+
+Functions in `functions/` are picked up automatically; no extra config.
+
+### GitHub Pages (interim preview only)
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) still
+publishes a preview to `rvtlights.github.io/RVT_PRO_WEBSITE/` on every push
+to `master`. **Forms do not work there** — GitHub Pages cannot run the
+function, so submissions 404. Delete that workflow and `public/CNAME` once
+Cloudflare Pages is live.
 
 ### Base path (important)
 

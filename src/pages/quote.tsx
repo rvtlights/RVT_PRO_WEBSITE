@@ -97,9 +97,7 @@ export default function QuotePage() {
                   encType="multipart/form-data"
                   className="space-y-5"
                 >
-                  <input type="hidden" name="_subject" value="New Free Quote Request — RVT Lights Pro" />
-                  <input type="hidden" name="_template" value="table" />
-                  <input type="hidden" name="_captcha" value="false" />
+                  <input type="hidden" name="_form" value="quote" />
                   <input
                     type="text"
                     name="_honey"
@@ -136,7 +134,7 @@ export default function QuotePage() {
                       <input
                         type="file"
                         id="q-photo"
-                        name="attachment1"
+                        name="photo"
                         accept="image/*"
                         className="sr-only"
                       />
