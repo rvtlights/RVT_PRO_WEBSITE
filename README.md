@@ -3,11 +3,10 @@
 Marketing site and free-quote funnel for RVT Lights Pro, a professional holiday
 lighting installation business serving Central Maryland.
 
-This is a static site: React + TypeScript + Vite + Tailwind, prerendered at
-build time to plain HTML. There is no server, database, or backend to run in
-production — the quote form on the homepage posts directly to
-[formsubmit.co](https://formsubmit.co), which emails submissions straight to
-the business inbox.
+React + TypeScript + Vite + Tailwind, prerendered at build time to plain
+HTML and served from Cloudflare. There is no database and no server to keep
+running: the only dynamic piece is a small Worker that handles form
+submissions and sends email.
 
 ## Tech stack
 
@@ -22,18 +21,22 @@ the business inbox.
 
 ```text
 src/
-  pages/            Page content: index.tsx (home), faq.tsx, _404.tsx
-  content/pages/     Editable copy as JSON (home.json, faq.json) — imported directly by the pages
-  layouts/           RootLayout (header/footer wrapper), Website (structural container)
-  layouts/parts/     Header.tsx, Footer.tsx — edit these directly to change site chrome
-  components/ui/     shadcn/ui primitives
-  entry-server.tsx   Shared render() used by the dev server (SSR) and by the prerender script
+  pages/             One file per route: index, services, contact, quote, faq, thank-you, _404
+  content/pages/     Editable copy as JSON — imported directly by the pages
+  components/        FormFields.tsx (shared form controls) + shadcn/ui primitives in ui/
+  layouts/parts/     Header.tsx, Footer.tsx — edit these to change site chrome
+  lib/site.ts        Origin, contact details, form endpoint, withBase() helper
+  entry-server.tsx   Shared render() used by the dev server and the prerender script
   main.tsx           Client entry point; hydrates the prerendered HTML
+worker/
+  index.ts           Worker entry: routes /api/*, serves everything else from assets
+  submit.ts          Form handler — lead notification + customer auto-reply
 scripts/
   prerender.ts       Build-time static site generator (see "How the build works")
 public/
-  images/            logo.png, favicon.png, hero.png — replace these with real photos any time
-  robots.txt, CNAME  Static files served as-is
+  images/            logo.png, favicon.png, hero.png, recent-install-*.jpg
+  robots.txt         Served as-is
+wrangler.jsonc       Cloudflare deploy config — see Deployment
 ```
 
 ## Running locally
@@ -57,7 +60,7 @@ This runs three steps:
 2. `vite build --ssr src/entry-server.tsx` — builds a throwaway server-rendering
    bundle to `dist/.prerender/` (not shipped).
 3. `scripts/prerender.ts` — calls `render()` from that bundle for every route
-   (`/`, `/faq`, and a 404 page), writes real static HTML files into `dist/`,
+   (plus a 404 page), writes real static HTML files into `dist/`,
    generates `dist/sitemap.xml`, and deletes `dist/.prerender/`.
 
 The result is a plain folder of static files — `dist/index.html`,
@@ -70,8 +73,8 @@ npm run preview    # serve dist/ locally to sanity-check the production build
 ## Forms and email
 
 All three forms (homepage 2027 registration, `/quote`, `/contact`) POST to
-`/api/submit`, a Cloudflare Pages Function in
-[`functions/api/submit.ts`](functions/api/submit.ts). For each submission it:
+`/api/submit`, handled by the Cloudflare Worker in
+[`worker/submit.ts`](worker/submit.ts). For each submission it:
 
 1. emails the lead to the business — if this fails the visitor is sent to
    `/thank-you?error=1` telling them to phone instead, so a lead is never
@@ -85,7 +88,7 @@ HTML POSTs, so they work with JavaScript disabled.
 
 ### Required setup
 
-In the Cloudflare Pages project → **Settings → Environment variables**:
+In the Cloudflare dashboard → the Worker → **Settings → Variables and Secrets**:
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
@@ -109,28 +112,33 @@ npm run preview:cf
 ### Changing the auto-reply wording
 
 The acknowledgement copy lives in the `FORMS` map at the top of
-`functions/api/submit.ts` — one entry per form type with its subject,
+`worker/submit.ts` — one entry per form type with its subject,
 opening line, and "what happens next" steps.
 
 ## Deployment
 
-Production is **Cloudflare Pages**, which (unlike GitHub Pages) can run the
-form handler in `functions/`.
+Production is a **Cloudflare Worker with static assets**, which (unlike
+GitHub Pages) can run the form handler.
 
-### Cloudflare Pages setup
+[`wrangler.jsonc`](wrangler.jsonc) is the deploy config: it serves `dist/`
+through the ASSETS binding and routes `/api/*` to `worker/index.ts`.
 
-1. In the Cloudflare dashboard → **Workers & Pages → Create → Pages →
-   Connect to Git**, pick this repo.
+**Do not delete `wrangler.jsonc`.** Without a committed wrangler config,
+`wrangler deploy` runs an auto-config flow that installs
+`@cloudflare/vite-plugin` and re-runs `npm run build`. That plugin takes
+over the `vite build --ssr` step so it no longer exports `render()`, and
+prerendering fails with `TypeError: render is not a function`.
+
+### Cloudflare setup
+
+1. Connect this repo in the Cloudflare dashboard (**Workers & Pages**).
 2. Build settings:
    - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Node version: `22` (set `NODE_VERSION=22` if the default is older)
+   - Deploy command: `npx wrangler deploy`
    - Leave `SITE_BASE` unset — Cloudflare serves from the domain root.
-3. Add the environment variables from **Forms and email** above.
+3. Add the variables from **Forms and email** above.
 4. Add `rvtlightspro.com` under **Custom domains**, then point DNS at
    Cloudflare as instructed there.
-
-Functions in `functions/` are picked up automatically; no extra config.
 
 ### GitHub Pages (interim preview only)
 
@@ -179,9 +187,8 @@ break the site.
   current images are a placeholder: `hero.png` is an AI-generated stand-in,
   and `logo.png` is the real RVT Lights Pro logo recovered from an earlier
   commit.
-- **Quote form destination**: the form in `src/pages/index.tsx` posts to
-  `https://formsubmit.co/noreply@rvtlights.com` — change the `action` URL to
-  redirect submissions elsewhere.
+- **Where leads are emailed**: set `NOTIFY_TO` in the Cloudflare dashboard
+  (see **Forms and email**); no code change needed.
 
 ## Scripts
 

@@ -1,5 +1,5 @@
 /**
- * Cloudflare Pages Function — form handler for every lead-capture form.
+ * Form handler for every lead-capture form.
  *
  * Replaces the third-party FormSubmit endpoint. Does two things per
  * submission:
@@ -15,8 +15,10 @@
  * no client-side JavaScript.
  */
 
-interface Env {
-  /** Resend API key. Set as an encrypted variable in the Pages project. */
+export interface Env {
+  /** Static assets binding, declared in wrangler.jsonc. */
+  ASSETS: Fetcher;
+  /** Resend API key. Set as a secret on the Worker. */
   RESEND_API_KEY: string;
   /** Where leads are delivered. Defaults to the business inbox. */
   NOTIFY_TO?: string;
@@ -219,9 +221,7 @@ function redirectTo(request: Request, path: string): Response {
   return Response.redirect(new URL(path, request.url).toString(), 303);
 }
 
-export const onRequestPost: PagesFunction<Env> = async (context) => {
-  const { request, env } = context;
-
+export async function handleSubmit(request: Request, env: Env): Promise<Response> {
   let form: FormData;
   try {
     form = await request.formData();
@@ -315,4 +315,4 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   }
 
   return redirectTo(request, '/thank-you');
-};
+}

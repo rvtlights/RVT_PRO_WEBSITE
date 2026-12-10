@@ -1,0 +1,22 @@
+{
+  // Committing this file is load-bearing: without a wrangler config,
+  // `wrangler deploy` runs its auto-config flow, which installs
+  // @cloudflare/vite-plugin and re-runs `npm run build`. That plugin takes
+  // over the `vite build --ssr` step, so it stops emitting a module that
+  // exports render() and prerendering fails with "render is not a function".
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rvt-pro-website",
+  "compatibility_date": "2026-12-07",
+  "main": "worker/index.ts",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Prerendered HTML lives at <route>/index.html; anything unmatched gets
+    // the prerendered 404 page.
+    "not_found_handling": "404-page",
+    // Without this, /api/submit would be answered by the asset handler
+    // (404 page) instead of reaching the Worker.
+    "run_worker_first": ["/api/*"]
+  }
+}

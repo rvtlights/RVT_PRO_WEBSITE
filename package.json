@@ -12,11 +12,12 @@
     "audit": "better-npm-audit audit --level high --registry=https://registry.npmjs.org",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "type-check": "tsc --noEmit && tsc --noEmit -p functions",
+    "type-check": "tsc --noEmit && tsc --noEmit -p worker",
     "format": "prettier --write \"src/**/*.{ts,tsx,json,md}\"",
     "clean": "rm -rf dist node_modules/.vite",
     "reset": "npm run clean && npm install",
-    "preview:cf": "npm run build && wrangler pages dev dist"
+    "preview:cf": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@dr.pogodin/react-helmet": "~3.1.1",
