@@ -220,16 +220,30 @@ function buildAutoReply(firstName: string, formType: FormType): { html: string; 
   return { html, text };
 }
 
-function redirectTo(request: Request, path: string): Response {
-  return Response.redirect(new URL(path, request.url).toString(), 303);
+/**
+ * Redirect back to the thank-you page.
+ *
+ * `code` names the stage that failed. It is deliberately coarse and
+ * carries no submitted data or secrets — it exists so a failure can be
+ * diagnosed from the resulting URL alone, without digging through logs.
+ */
+function redirectTo(
+  request: Request,
+  path: string,
+  code?: 'parse' | 'email' | 'config' | 'send',
+): Response {
+  const url = new URL(path, request.url);
+  if (code) url.searchParams.set('code', code);
+  return Response.redirect(url.toString(), 303);
 }
 
 export async function handleSubmit(request: Request, env: Env): Promise<Response> {
   let form: FormData;
   try {
     form = await request.formData();
-  } catch {
-    return redirectTo(request, '/thank-you?error=1');
+  } catch (err) {
+    console.error('submit: could not parse form body', err);
+    return redirectTo(request, '/thank-you?error=1', 'parse');
   }
 
   // Honeypot: bots fill hidden fields. Accept silently so they don't retry.
@@ -260,12 +274,15 @@ export async function handleSubmit(request: Request, env: Env): Promise<Response
   // Minimal server-side validation; the browser already enforces required
   // fields, but a direct POST bypasses that entirely.
   if (!email.includes('@')) {
-    return redirectTo(request, '/thank-you?error=1');
+    console.error('submit: missing or invalid Email field', {
+      fields: entries.map(([k]) => k),
+    });
+    return redirectTo(request, '/thank-you?error=1', 'email');
   }
 
   if (!env.RESEND_API_KEY) {
     console.error('submit: RESEND_API_KEY is not configured');
-    return redirectTo(request, '/thank-you?error=1');
+    return redirectTo(request, '/thank-you?error=1', 'config');
   }
 
   const from = env.MAIL_FROM || DEFAULT_MAIL_FROM;
@@ -299,7 +316,7 @@ export async function handleSubmit(request: Request, env: Env): Promise<Response
     });
   } catch (err) {
     console.error('submit: lead notification failed', err);
-    return redirectTo(request, '/thank-you?error=1');
+    return redirectTo(request, '/thank-you?error=1', 'send');
   }
 
   // The acknowledgement is a nicety; never fail the submission over it.
